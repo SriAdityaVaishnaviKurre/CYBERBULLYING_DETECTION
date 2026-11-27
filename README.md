@@ -1,6 +1,18 @@
 # 🛡️ CyberShield AI
 ### AI-Powered Cyberbullying Detection Using Natural Language Processing
 
+## 🌐 Project Demonstration
+
+| Resource | Link |
+|---|---|
+| **Live Application** | [Launch CyberShield AI](https://cyberbullyingdetection-4pnncpqdcxpcxlbx4uybaf.streamlit.app/) |
+| **Source Code** | [GitHub Repository](https://github.com/SriAdityaVaishnaviKurre/CYBERBULLYING_DETECTION) |
+| **Trained Model** | [Hugging Face Model](https://huggingface.co/KSAVaishnavi123/cyberbullying-distilbert) |
+
+Try the application to explore text analysis, batch analysis, and model performance.
+
+
+
 ## 🚀 Live Demo
 
 **Try the deployed application:**  
