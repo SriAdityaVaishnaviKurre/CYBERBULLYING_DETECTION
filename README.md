@@ -48,7 +48,7 @@ The system uses a fine-tuned DistilBERT transformer model and provides an intera
 
 ### 3. Model Performance
 
-![Model Performance](<img width="1358" height="675" alt="image" src="https://github.com/user-attachments/assets/ceb89c10-ace7-4753-9fe4-b0cd382101ad" />
+![Model Performance](https://github.com/user-attachments/assets/4ca87686-7693-4631-b2f1-2035a322d4f7)
 )
 
 ## 🏗️ System Architecture
