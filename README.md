@@ -1,5 +1,6 @@
-# 🛡️ CyberShield AI
-### AI-Powered Cyberbullying Detection Using Natural Language Processing
+# Cyberbullying Detection Using Natural Language Processing
+
+An NLP-based multi-class text classification system that identifies and categorizes cyberbullying in online text using a fine-tuned DistilBERT model.
 
 ## 🌐 Project Demonstration
 
