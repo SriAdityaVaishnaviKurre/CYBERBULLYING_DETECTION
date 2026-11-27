@@ -12,7 +12,58 @@ An NLP-based multi-class text classification system that identifies and categori
 
 Try the application to explore text analysis, batch analysis, and model performance.
 
+## 🏗️ System Architecture
 
+CyberShield AI follows an NLP-based machine learning pipeline to identify and classify cyberbullying in text.
+
+```text
+              User Input
+                  |
+                  v
+          Text Preprocessing
+                  |
+                  v
+       DistilBERT Tokenization
+                  |
+                  v
+       Fine-Tuned DistilBERT
+                  |
+                  v
+        Softmax Classification
+                  |
+                  v
+       Predicted Category
+                  |
+                  v
+        Streamlit Dashboard
+```
+
+### Processing Workflow
+
+1. **Input:** Accept individual text or a batch of text records.
+2. **Preprocessing:** Prepare text for model inference.
+3. **Tokenization:** Convert text into DistilBERT-compatible tokens.
+4. **Classification:** Generate predictions using the fine-tuned DistilBERT model.
+5. **Output:** Display the predicted category and model confidence scores.
+6. **Visualization:** Present analysis and model performance through Streamlit.
+
+### Model Architecture
+
+- Base model: DistilBERT
+- Task: Multi-class text classification
+- Number of classes: 6
+- Maximum sequence length: 128 tokens
+- Training epochs: 2
+
+### Prediction Categories
+
+- Age
+- Ethnicity
+- Gender
+- Not Cyberbullying
+- Other Cyberbullying
+- Religion
+- 
 
 ## 🚀 Live Demo
 
