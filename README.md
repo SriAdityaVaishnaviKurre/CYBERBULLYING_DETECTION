@@ -39,17 +39,13 @@ The system uses a fine-tuned DistilBERT transformer model and provides an intera
 ## 🖥️ Application Screenshots
 
 ### 1. Text Analysis
-
 ![Text Analysis](https://github.com/user-attachments/assets/8e05df8a-3250-4312-8021-e8b6155e3653)
 
 ### 2. Batch Analysis
-
 ![Batch Analysis](https://github.com/user-attachments/assets/15733bd5-c730-4871-a3b6-4865ba06cf19)
 
 ### 3. Model Performance
-
 ![Model Performance](https://github.com/user-attachments/assets/4ca87686-7693-4631-b2f1-2035a322d4f7)
-)
 
 ## 🏗️ System Architecture
 
@@ -208,20 +204,40 @@ CYBERBULLYING_DETECTION/
 │
 ├── app.py
 ├── requirements.txt
-├── .gitignore
 ├── README.md
+├── .gitignore
 │
 ├── src/
-│   └── Model prediction and supporting modules
+│   ├── analyze_validation_errors.py
+│   ├── audit_training_labels.py
+│   ├── check_duplicates.py
+│   ├── inspect_data.py
+│   ├── inspect_training_data.py
+│   ├── predict.py
+│   ├── preprocess.py
+│   ├── split_data.py
+│   ├── train_models.py
+│   └── tune_svm.py
 │
 ├── models/
-│   └── Trained model-related files
+│   ├── distilbert/
+│   │   ├── config.json
+│   │   ├── label_mapping.json
+│   │   ├── tokenizer.json
+│   │   └── tokenizer_config.json
+│   ├── Linear_SVM.joblib
+│   ├── Logistic_Regression.joblib
+│   ├── Naive_Bayes.joblib
+│   └── best_svm.joblib
 │
 ├── results/
-│   └── Model evaluation results
+│   ├── classification_report.csv
+│   ├── confusion_matrix.csv
+│   ├── test_metrics.json
+│   ├── training_history.csv
+│   └── figures/
 │
 └── screenshots/
-    └── Application screenshots
 ```
 
 *This is a high-level overview of the repository. Refer to the actual folders for individual files.*
