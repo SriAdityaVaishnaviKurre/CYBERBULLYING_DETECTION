@@ -63,7 +63,121 @@ CyberShield AI follows an NLP-based machine learning pipeline to identify and cl
 - Not Cyberbullying
 - Other Cyberbullying
 - Religion
-- 
+
+## 📊 Dataset and Experimental Results
+
+### Dataset
+
+The project uses the Cyberbullying Classification Dataset from Kaggle.
+
+- **Source:** [Cyberbullying Classification Dataset – Kaggle](https://www.kaggle.com/datasets/andrewmvd/cyberbullying-classification)
+- **Original records:** 47,692
+- **Cleaned records:** 44,378
+- **Training samples:** 35,502
+- **Testing samples:** 8,876
+- **Classification categories:** 6
+
+### Classification Categories
+
+1. Age
+2. Ethnicity
+3. Gender
+4. Not Cyberbullying
+5. Other Cyberbullying
+6. Religion
+
+### Model Performance
+
+The fine-tuned DistilBERT model was evaluated on the held-out test dataset.
+
+| Evaluation Metric | Score |
+|---|---:|
+| Accuracy | 90.04% |
+| Macro Precision | 89.19% |
+| Macro Recall | 89.07% |
+| Macro F1-Score | 89.11% |
+| Weighted F1-Score | 90.12% |
+
+### Baseline Model Comparison
+
+The project also compares DistilBERT with traditional machine learning approaches.
+
+| Model | Accuracy | Macro F1-Score |
+|---|---:|---:|
+| Naive Bayes | 79.38% | 75.97% |
+| Logistic Regression | 87.58% | 86.32% |
+| Linear SVM | 88.16% | 86.87% |
+| **DistilBERT** | **90.04%** | **89.11%** |
+
+### Experimental Notes
+
+- DistilBERT was fine-tuned for two training epochs.
+- Performance metrics represent evaluation on the held-out test set.
+- Softmax confidence scores are model scores, not calibrated probabilities.
+- Predictions may be ambiguous, particularly between non-cyberbullying and other cyberbullying categories. Human review is recommended for sensitive decisions.
+
+## 💻 Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| NLP Model | DistilBERT |
+| Deep Learning | PyTorch |
+| NLP Framework | Hugging Face Transformers |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Web Application | Streamlit |
+| Model Hosting | Hugging Face Hub |
+| Version Control | Git, GitHub |
+| Deployment | Streamlit Community Cloud |
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/SriAdityaVaishnaviKurre/CYBERBULLYING_DETECTION.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd CYBERBULLYING_DETECTION
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser at the local Streamlit address.
+
+### 🤗 Model Download
+
+The trained DistilBERT model is hosted on Hugging Face and is downloaded automatically when the application loads the model for the first time.
+
+**Model Repository:**  
+https://huggingface.co/KSAVaishnavi123/cyberbullying-distilbert
 
 ## 🚀 Live Demo
 
