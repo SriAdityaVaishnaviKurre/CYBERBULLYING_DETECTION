@@ -1,0 +1,10 @@
+{
+    "model": "DistilBERT",
+    "test_samples": 8876,
+    "test_accuracy": 0.900405588102749,
+    "test_macro_f1": 0.8910540350936441,
+    "epochs": 2,
+    "learning_rate": 2e-05,
+    "batch_size": 16,
+    "max_length": 128
+}

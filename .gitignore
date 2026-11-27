@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.streamlit/secrets.toml
+
+# Dataset files are not required for online inference
+data/
+
+# Large model weights will be hosted separately
+models/distilbert/model.safetensors
+
+# Keep local audit files private and out of deployment
+models/distilbert/results/validation_analysis/
+models/distilbert/results/training_label_audit.csv
+
+# Local backup
+app_backup_before_design.py
