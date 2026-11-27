@@ -1,6 +1,13 @@
 # 🛡️ CyberShield AI
 ### AI-Powered Cyberbullying Detection Using Natural Language Processing
 
+## 🚀 Live Demo
+
+**Try the deployed application:**  
+[🌐 Cyberbullying Detection System – Live Application](https://cyberbullyingdetection-4pnncpqdcxpcxlbx4uybaf.streamlit.app/)
+
+**Hugging Face Model:**  
+[DistilBERT Cyberbullying Classifier](https://huggingface.co/KSAVaishnavi123/cyberbullying-distilbert)
 CyberShield AI is a machine-learning-based application designed to classify text into different cyberbullying-related categories. It uses Natural Language Processing (NLP) and a fine-tuned DistilBERT model to analyze text and identify potentially harmful online content.
 
 ## 🎯 Project Objective
