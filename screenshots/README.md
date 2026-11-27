@@ -13,4 +13,4 @@ The batch processing interface for analyzing multiple text records.
 3. Model Performance
 
 The model evaluation and performance visualization interface.
-<img width="1365" height="673" alt="image" src="https://github.com/user-attachments/assets/d8dba4f6-7ca5-4893-8b47-7822f3ee05ce" />
+<img width="1358" height="675" alt="image" src="https://github.com/user-attachments/assets/4ca87686-7693-4631-b2f1-2035a322d4f7" />
