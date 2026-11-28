@@ -1,0 +1,7 @@
+﻿,age,ethnicity,gender,not_cyberbullying,other_cyberbullying,religion
+age,0,0,0,4,1,0
+ethnicity,0,0,0,5,0,0
+gender,0,0,1,4,0,0
+not_cyberbullying,0,0,0,2,3,0
+other_cyberbullying,0,0,0,3,2,0
+religion,0,0,0,1,0,4

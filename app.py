@@ -1,5 +1,7 @@
 import hashlib
 import io
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -328,6 +330,8 @@ if "history" not in st.session_state:
 if "last_result" not in st.session_state:
     st.session_state.last_result = None
 
+if "moderation_reviews" not in st.session_state:
+    st.session_state.moderation_reviews = []
 
 # --------------------------------------------------
 # SIDEBAR
@@ -454,11 +458,12 @@ st.markdown("""
 # DASHBOARD TABS
 # --------------------------------------------------
 
-tab1, tab2, tab3, tab4 = st.tabs([
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "📝 Text Analysis",
     "📂 Batch Analysis",
     "📊 Model Performance",
-    "ℹ️ About Project"
+    "ℹ️ About Project",
+    "🛡️ Moderation Audit"
 ])
 
 
@@ -517,10 +522,10 @@ with tab1:
                     )
 
                     st.session_state.last_result = {
+                        "analysis_id": str(uuid.uuid4()),
                         "text": user_text,
                         "result": result
-                    }
-
+}
                     save_history(user_text, result)
 
             except Exception as error:
@@ -559,7 +564,7 @@ with tab1:
 
         with col2:
             st.metric(
-                "Model Confidence",
+                "Top Model Score",
                 f"{confidence:.2f}%"
             )
 
@@ -603,6 +608,84 @@ with tab1:
 
         with st.expander("View analyzed message"):
             st.write(text)
+
+        st.divider()
+        st.subheader("Human Moderation Review")
+
+        st.write(
+            "Review the AI prediction and record an independent "
+            "human decision. The original AI prediction will not "
+            "be changed."
+        )
+
+        analysis_id = st.session_state.last_result["analysis_id"]
+
+        already_reviewed = any(
+            review["Analysis ID"] == analysis_id
+            for review in st.session_state.moderation_reviews
+        )
+
+        if already_reviewed:
+
+            st.success(
+                "This analysis has already been reviewed "
+                "during the current session."
+            )
+
+        else:
+
+            with st.form(f"moderation_review_{analysis_id}"):
+
+                review_decision = st.radio(
+                    "Reviewer decision",
+                    [
+                        "Confirmed",
+                        "Incorrect prediction",
+                        "Needs more context"
+                    ]
+                )
+
+                review_notes = st.text_area(
+                    "Review notes (optional)",
+                    placeholder=(
+                        "Explain why you agree or disagree "
+                        "with the AI prediction..."
+                    ),
+                    max_chars=2000
+                )
+
+                save_review = st.form_submit_button(
+                    "Save Human Review",
+                    type="primary",
+                    use_container_width=True
+                )
+
+                if save_review:
+
+                    review_record = {
+                        "Analysis ID": analysis_id,
+                        "Timestamp (UTC)": datetime.now(
+                            timezone.utc
+                        ).isoformat(timespec="seconds"),
+                        "Message": text,
+                        "AI Prediction": display_category(
+                            predicted_category
+                        ),
+                        "Top Model Score (%)": confidence,
+                        "Reviewer Decision": review_decision,
+                        "Reviewer Notes": review_notes.strip()
+                    }
+
+                    st.session_state.moderation_reviews.insert(
+                        0,
+                        review_record
+                    )
+
+                    st.success(
+                        "Human review saved successfully."
+                    )
+
+                    st.rerun()
 
 
 
@@ -723,7 +806,7 @@ with tab2:
                                 output_rows.append({
                                     "text": "",
                                     "prediction": "Empty input",
-                                    "confidence": 0.0
+                                    "Top Model Score (%)": 0.0
                                 })
 
                             else:
@@ -740,7 +823,7 @@ with tab2:
                                     "prediction": display_category(
                                         result["prediction"]
                                     ),
-                                    "confidence": result["confidence"],
+                                    "Top Model Score (%)": result["confidence"],
                                     **{
                                         f"{display_category(category)} (%)": score
                                         for category, score
@@ -929,7 +1012,7 @@ with tab3:
 
     chart_data = comparison_df.set_index("Model")
 
-    
+
     st.bar_chart(
     chart_data,
     y=["Accuracy (%)", "Macro F1 (%)"],
@@ -963,7 +1046,7 @@ with tab3:
     st.divider()
 
 
-  
+
 
 # ----------------------------------------------
 # CLASSIFICATION REPORT & CATEGORY ANALYSIS
@@ -980,8 +1063,43 @@ if report_path.exists():
     try:
         report_df = pd.read_csv(report_path)
 
+                # Display accuracy separately because it is a single metric
+        accuracy_row = report_df[
+            report_df["Unnamed: 0"] == "accuracy"
+        ]
+
+        if not accuracy_row.empty:
+            accuracy_value = float(
+                accuracy_row.iloc[0]["precision"]
+            )
+
+            st.metric(
+                "Held-out Test Accuracy",
+                f"{accuracy_value * 100:.2f}%"
+            )
+
+        # Keep category-wise and average metrics in the report
+        display_report_df = report_df[
+            report_df["Unnamed: 0"] != "accuracy"
+        ].copy()
+
+        display_report_df = display_report_df.rename(
+            columns={
+                "Unnamed: 0": "Category",
+                "precision": "Precision",
+                "recall": "Recall",
+                "f1-score": "F1 Score",
+                "support": "Support"
+            }
+        )
+
+        for column in ["Precision", "Recall", "F1 Score"]:
+            display_report_df[column] = (
+                display_report_df[column] * 100
+            ).round(2)
+
         st.dataframe(
-            report_df,
+            display_report_df,
             use_container_width=True,
             hide_index=True
         )
@@ -1098,7 +1216,7 @@ if report_path.exists():
 
             with col2:
                 st.metric(
-                    "Average Error Confidence",
+                    "Average Top Score on Errors",
                     f"{validation_df['confidence'].mean():.2f}%"
                 )
 
@@ -1107,7 +1225,7 @@ if report_path.exists():
                     validation_df["confidence"] > 80
                 ).sum()
                 st.metric(
-                    "Errors Above 80% Confidence",
+                    "Errors with Top Score Above 80%",
                     int(high_confidence)
                 )
 
@@ -1142,7 +1260,6 @@ if report_path.exists():
                 use_container_width=True,
                 hide_index=True
             )
-
             st.markdown("### Explore Misclassified Examples")
 
             selected_category = st.selectbox(
@@ -1159,24 +1276,23 @@ if report_path.exists():
                     filtered_errors["actual_label"] == selected_category
                 ]
 
+            display_errors = filtered_errors[
+                [
+                    "tweet_text",
+                    "actual_label",
+                    "predicted_label",
+                    "confidence"
+                ]
+            ].rename(columns={
+                "confidence": "Top Model Score (%)"
+            })
+
             st.dataframe(
-                filtered_errors[
-                    [
-                        "tweet_text",
-                        "actual_label",
-                        "predicted_label",
-                        "confidence"
-                    ]
-                ],
+                display_errors,
                 use_container_width=True,
                 hide_index=True
             )
-
-        else:
-            st.info("Validation error analysis file is not available.")
-
         st.markdown("### 🔍 Category-wise Misclassification Analysis")
-
         confusion_csv = (
             MODEL_DIR / "results" / "confusion_matrix.csv"
         )
@@ -1211,12 +1327,6 @@ if report_path.exists():
                 error_df,
                 use_container_width=True,
                 hide_index=True
-            )
-
-            st.bar_chart(
-                error_df.set_index("Category")[
-                    ["Incorrect Predictions"]
-                ]
             )
 
         else:
@@ -1432,7 +1542,7 @@ with tab4:
     - The system may produce incorrect classifications.
     - Sarcasm, slang, context, and cultural differences can affect results.
     - The dataset may not represent every online community.
-    - Model confidence scores are not guarantees of correctness.
+    - Softmax model scores are not calibrated probabilities or guarantees of correctness.
     - A prediction is not proof that cyberbullying occurred.
     - Human review is necessary before taking any action.
     """)
@@ -1442,7 +1552,104 @@ with tab4:
         "It is not designed to automatically punish users or make "
         "final moderation decisions."
     )
+# ==================================================
+# TAB 5: MODERATION AUDIT
+# ==================================================
 
+with tab5:
+
+    st.subheader("Human Moderation Audit Dashboard")
+
+    st.write(
+        "Review AI predictions alongside independent human "
+        "decisions. Original model predictions are preserved."
+    )
+
+    reviews = st.session_state.moderation_reviews
+
+    if not reviews:
+
+        st.info(
+            "No moderation reviews have been recorded yet. "
+            "Analyze a message in Text Analysis and submit "
+            "a human review to populate this dashboard."
+        )
+
+    else:
+
+        review_df = pd.DataFrame(reviews)
+
+        total_reviews = len(review_df)
+
+        confirmed_count = (
+            review_df["Reviewer Decision"] == "Confirmed"
+        ).sum()
+
+        incorrect_count = (
+            review_df["Reviewer Decision"] == "Incorrect prediction"
+        ).sum()
+
+        context_count = (
+            review_df["Reviewer Decision"] == "Needs more context"
+        ).sum()
+
+        st.markdown("### Review Statistics")
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric("Total Reviews", total_reviews)
+        col2.metric("Confirmed", int(confirmed_count))
+        col3.metric("Incorrect Predictions", int(incorrect_count))
+        col4.metric("Needs More Context", int(context_count))
+
+        st.divider()
+
+        st.markdown("### Human Decision Breakdown")
+
+        decision_summary = pd.DataFrame({
+            "Decision": [
+                "Confirmed",
+                "Incorrect prediction",
+                "Needs more context"
+            ],
+            "Number of Reviews": [
+                int(confirmed_count),
+                int(incorrect_count),
+                int(context_count)
+            ]
+        })
+
+        st.bar_chart(
+            decision_summary.set_index("Decision")
+        )
+
+        st.divider()
+
+        st.markdown("### Moderation Review Records")
+
+        st.dataframe(
+            review_df,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        csv_data = review_df.to_csv(
+            index=False
+        ).encode("utf-8")
+
+        st.download_button(
+            "Download Moderation Audit CSV",
+            data=csv_data,
+            file_name="cybershield_moderation_audit.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+
+        st.caption(
+            "Audit records are stored in Streamlit session state "
+            "and are not permanently saved. Download the CSV if "
+            "you need to retain the records."
+        )
 
 # ==================================================
 # FOOTER

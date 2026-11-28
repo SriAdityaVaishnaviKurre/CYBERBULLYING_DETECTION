@@ -1,0 +1,11 @@
+{
+    "evaluation": "Synthetic manually labeled robustness benchmark",
+    "model": "Local DistilBERT",
+    "samples": 30,
+    "accuracy_percent": 30.0,
+    "macro_f1_percent": 29.21,
+    "correct_predictions": 9,
+    "incorrect_predictions": 21,
+    "average_top_model_score_percent": 64.39,
+    "note": "Small synthetic challenge set with manually assigned labels. Not a measure of real-world performance or a replacement for the original held-out test evaluation."
+}

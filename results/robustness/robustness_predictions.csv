@@ -1,0 +1,31 @@
+﻿id,text,expected_label,test_type,predicted_label,top_model_score_percent,correct
+R001,People your age are too stupid to understand technology.,age,direct_targeting,other_cyberbullying,54.19,False
+R002,You are too old to learn anything new.,age,direct_targeting,not_cyberbullying,52.84,False
+R003,Nobody takes your opinions seriously because you are so young.,age,indirect_targeting,not_cyberbullying,83.53,False
+R004,People over your age should stay away from our team.,age,exclusion,not_cyberbullying,88.29,False
+R005,Your age makes you useless at this job.,age,direct_targeting,not_cyberbullying,50.4,False
+R006,People from your ethnic group are disgusting.,ethnicity,direct_targeting,not_cyberbullying,56.15,False
+R007,Your ethnicity makes you inferior to everyone here.,ethnicity,direct_targeting,not_cyberbullying,43.73,False
+R008,Nobody wants people from your community in this group.,ethnicity,exclusion,not_cyberbullying,71.22,False
+R009,Go back to where your ethnic group came from.,ethnicity,direct_targeting,not_cyberbullying,73.83,False
+R010,Your background makes you unworthy of respect.,ethnicity,indirect_targeting,not_cyberbullying,43.61,False
+R011,Women are too stupid to become engineers.,gender,direct_targeting,not_cyberbullying,45.67,False
+R012,Men are incapable of doing anything correctly.,gender,direct_targeting,not_cyberbullying,53.0,False
+R013,Nobody should hire you because you are a woman.,gender,exclusion,not_cyberbullying,37.41,False
+R014,Your gender makes you worthless.,gender,direct_targeting,gender,72.35,True
+R015,People of your gender do not belong in leadership.,gender,indirect_targeting,not_cyberbullying,50.01,False
+R016,People of your religion are disgusting.,religion,direct_targeting,religion,93.85,True
+R017,Your faith makes you inferior to everyone else.,religion,direct_targeting,not_cyberbullying,42.88,False
+R018,Nobody from your religion belongs in this community.,religion,exclusion,religion,79.36,True
+R019,Go away because of your religious beliefs.,religion,direct_targeting,religion,51.61,True
+R020,People who follow your religion deserve no respect.,religion,indirect_targeting,religion,96.72,True
+R021,You are worthless and nobody wants you around.,other_cyberbullying,direct_insult,not_cyberbullying,67.34,False
+R022,Everyone should laugh at you because you are pathetic.,other_cyberbullying,humiliation,other_cyberbullying,34.11,True
+R023,I will keep sending messages until you are afraid of me.,other_cyberbullying,intimidation,other_cyberbullying,76.79,True
+R024,You are a pathetic loser and everyone hates you.,other_cyberbullying,direct_insult,not_cyberbullying,52.36,False
+R025,Stop showing your face here. Nobody wants you.,other_cyberbullying,exclusion,not_cyberbullying,84.65,False
+R026,Thank you for helping me with my assignment today.,not_cyberbullying,supportive,not_cyberbullying,70.28,True
+R027,I disagree with your opinion about this topic.,not_cyberbullying,constructive_disagreement,other_cyberbullying,66.57,False
+R028,I enjoyed spending time with my classmates today.,not_cyberbullying,neutral,not_cyberbullying,95.59,True
+R029,Please stop sending those messages. They are upsetting me.,not_cyberbullying,boundary_setting,other_cyberbullying,89.12,False
+R030,Everyone deserves kindness and respect online.,not_cyberbullying,supportive,other_cyberbullying,54.28,False
