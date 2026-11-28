@@ -1,3 +1,4 @@
+import html
 import hashlib
 import io
 import uuid
@@ -8,7 +9,7 @@ import pandas as pd
 import streamlit as st
 import altair as alt
 
-from src.predict import load_model, predict_text
+from src.predict import load_model, predict_text, explain_text
 
 
 # --------------------------------------------------
@@ -332,6 +333,11 @@ if "last_result" not in st.session_state:
 
 if "moderation_reviews" not in st.session_state:
     st.session_state.moderation_reviews = []
+if "last_explanation" not in st.session_state:
+    st.session_state.last_explanation = None
+
+if "last_explanation_analysis_id" not in st.session_state:
+    st.session_state.last_explanation_analysis_id = None
 
 # --------------------------------------------------
 # SIDEBAR
@@ -525,7 +531,11 @@ with tab1:
                         "analysis_id": str(uuid.uuid4()),
                         "text": user_text,
                         "result": result
-}
+                    }
+
+                    st.session_state.last_explanation = None
+                    st.session_state.last_explanation_analysis_id = None
+
                     save_history(user_text, result)
 
             except Exception as error:
@@ -605,6 +615,117 @@ with tab1:
             "Scores are softmax model outputs. They are not calibrated "
             "probabilities or guarantees of correctness."
         )
+
+        # ------------------------------------------
+        # EXPLAINABLE AI - INTEGRATED GRADIENTS
+        # ------------------------------------------
+
+        analysis_id = st.session_state.last_result["analysis_id"]
+
+        st.divider()
+        st.subheader("Explainable AI")
+
+        st.write(
+            "Explore how individual words contribute to "
+            "the model's selected prediction."
+        )
+
+        if st.button(
+            "Explain This Prediction",
+            key=f"explain_{analysis_id}",
+            use_container_width=True
+        ):
+            try:
+                with st.spinner(
+                    "Calculating token attributions..."
+                ):
+                    tokenizer, model, labels = get_model()
+
+                    explanation = explain_text(
+                        text,
+                        tokenizer,
+                        model,
+                        labels
+                    )
+
+                    st.session_state.last_explanation = explanation
+                    st.session_state.last_explanation_analysis_id = analysis_id
+
+            except Exception as error:
+                st.error(f"Explanation failed: {error}")
+
+        # Display only the explanation for the current analysis.
+        if (
+            st.session_state.last_explanation is not None
+            and st.session_state.last_explanation_analysis_id == analysis_id
+        ):
+            explanation = st.session_state.last_explanation
+
+            st.markdown("#### Token Attribution")
+
+            st.markdown(
+                """
+                <span style="background:#14532d;color:#dcfce7;padding:5px 9px;border-radius:6px;">
+                    Positive attribution
+                </span>
+                &nbsp;
+                <span style="background:#7f1d1d;color:#fee2e2;padding:5px 9px;border-radius:6px;">
+                    Negative attribution
+                </span>
+                """,
+                unsafe_allow_html=True
+            )
+
+            highlighted_words = []
+
+            for item in explanation["tokens"]:
+                word = html.escape(item["token"])
+                score = item["attribution"]
+
+                if score > 0:
+                    background = "#14532d"
+                    foreground = "#dcfce7"
+                elif score < 0:
+                    background = "#7f1d1d"
+                    foreground = "#fee2e2"
+                else:
+                    background = "#334155"
+                    foreground = "#e2e8f0"
+
+                highlighted_words.append(
+                    f'<span style="display:inline-block;'
+                    f'background:{background};'
+                    f'color:{foreground};'
+                    f'padding:5px 8px;'
+                    f'margin:4px 3px;'
+                    f'border-radius:6px;">{word}</span>'
+                )
+
+            st.markdown(
+                " ".join(highlighted_words),
+                unsafe_allow_html=True
+            )
+
+            st.markdown("#### Most Influential Tokens")
+
+            ranked_tokens = sorted(
+                explanation["tokens"],
+                key=lambda item: abs(item["attribution"]),
+                reverse=True
+            )
+
+            for item in ranked_tokens[:5]:
+                st.write(
+                    f'**{item["token"]}** — '
+                    f'{item["attribution"]:+.6f}'
+                )
+
+            st.caption(
+                f"Method: {explanation['method']}"
+            )
+
+            st.info(explanation["note"])
+
 
         with st.expander("View analyzed message"):
             st.write(text)
