@@ -1,88 +1,31 @@
-# Cyberbullying Detection Using Natural Language Processing
+# CyberShield AI
+### AI-Powered Cyberbullying Detection Using Natural Language Processing
 
-An NLP-based multi-class text classification system that identifies and categorizes cyberbullying in online text using a fine-tuned DistilBERT model.
+CyberShield AI is an AI-assisted text classification application that uses a fine-tuned DistilBERT model to identify and categorize potentially harmful online content. It provides individual and batch text analysis, model performance reporting, validation error analysis, and a human moderation review workflow.
 
-<p align="center">
-  <a href="https://cyberbullyingdetection-4pnncpqdcxpcxlbx4uybaf.streamlit.app/">
-    <strong>🚀 Launch Live Application</strong>
-  </a>
-  &nbsp; | &nbsp;
-  <a href="https://huggingface.co/KSAVaishnavi123/cyberbullying-distilbert">
-    <strong>🤗 View Trained Model</strong>
-  </a>
-</p>
+The project focuses on responsible AI-assisted moderation: model predictions are intended to support human assessment, not replace it.
 
-## 📌 Project Overview
+## Project Links
 
-Cyberbullying is a growing concern across digital communication platforms. This project uses Natural Language Processing and deep learning to classify text into different cyberbullying-related categories.
+- **GitHub Repository:** https://github.com/SriAdityaVaishnaviKurre/CYBERBULLYING_DETECTION
+- **Live Application:** https://cyberbullyingdetection-4pnncpqdcxpcxlbx4uybaf.streamlit.app/
+- **Hugging Face Model:** https://huggingface.co/KSAVaishnavi123/cyberbullying-distilbert
 
-The system uses a fine-tuned DistilBERT transformer model and provides an interactive Streamlit application for individual text analysis, batch processing, and model performance visualization.
+## Key Features
 
-## 🎯 Project Objectives
+- **Text Analysis:** Classifies individual text messages into six categories.
+- **Batch Analysis:** Processes multiple messages uploaded through a CSV file.
+- **Model Score Feedback:** Displays the highest model score and warnings for selected uncertain predictions.
+- **Model Comparison:** Compares DistilBERT with traditional machine-learning baselines.
+- **Performance Dashboard:** Displays accuracy, precision, recall, F1-score and confusion matrices.
+- **Validation Error Analysis:** Examines incorrect predictions and commonly confused categories.
+- **Human Moderation Review:** Allows reviewers to confirm predictions, flag incorrect predictions or request additional context.
+- **Moderation Audit Dashboard:** Summarizes recorded human review decisions and supports CSV export.
+- **Robustness Evaluation:** Tests model behaviour on a separate manually created challenge dataset.
 
-- Develop an NLP-based cyberbullying text classification system.
-- Identify different categories of cyberbullying.
-- Compare traditional machine learning algorithms with a transformer-based model.
-- Provide an interactive interface for text and batch analysis.
-- Communicate prediction uncertainty and model limitations.
+## Classification Categories
 
-## ✨ Key Features
-
-- **Text Analysis:** Analyze individual text messages.
-- **Batch Analysis:** Upload CSV files for multiple text predictions.
-- **Six-Class Classification:** Identify cyberbullying-related categories.
-- **Confidence-Aware Feedback:** Display model scores and uncertainty warnings.
-- **Model Comparison:** Compare DistilBERT with traditional machine learning models.
-- **Performance Dashboard:** Visualize classification metrics and model performance.
-- **Validation Error Analysis:** Explore misclassified examples and model weaknesses.
-
-## 🖥️ Application Screenshots
-
-### 1. Text Analysis
-![Text Analysis](https://github.com/user-attachments/assets/8e05df8a-3250-4312-8021-e8b6155e3653)
-
-### 2. Batch Analysis
-![Batch Analysis](https://github.com/user-attachments/assets/15733bd5-c730-4871-a3b6-4865ba06cf19)
-
-### 3. Model Performance
-![Model Performance](https://github.com/user-attachments/assets/4ca87686-7693-4631-b2f1-2035a322d4f7)
-
-## 🏗️ System Architecture
-
-```text
-             User Input
-                 |
-                 v
-        Text Preprocessing
-                 |
-                 v
-       DistilBERT Tokenizer
-                 |
-                 v
-       Fine-Tuned DistilBERT
-                 |
-                 v
-       Softmax Classification
-                 |
-                 v
-        Predicted Category
-                 |
-                 v
-       Streamlit Application
-```
-
-### Processing Workflow
-
-1. Accept individual text or batch text records.
-2. Prepare the input for model inference.
-3. Tokenize the input using the DistilBERT tokenizer.
-4. Generate classification scores using the fine-tuned model.
-5. Identify the predicted category.
-6. Display predictions and model scores through Streamlit.
-
-## 🧠 Classification Categories
-
-The model predicts six categories:
+The model predicts one of six dataset categories:
 
 1. Age
 2. Ethnicity
@@ -91,188 +34,162 @@ The model predicts six categories:
 5. Other Cyberbullying
 6. Religion
 
-## 📊 Dataset
+These categories follow the original dataset's labelling conventions. They should not be interpreted as universally precise definitions of cyberbullying.
 
-**Dataset:** [Cyberbullying Classification Dataset – Kaggle](https://www.kaggle.com/datasets/andrewmvd/cyberbullying-classification)
+## Dataset and Preprocessing
 
-| Dataset Information | Count |
+**Dataset source:** [Kaggle - Cyberbullying Classification Dataset](https://www.kaggle.com/datasets/andrewmvd/cyberbullying-classification)
+
+### Dataset cleaning audit
+
+| Dataset detail | Records |
 |---|---:|
 | Original records | 47,692 |
-| Cleaned records | 44,378 |
-| Training samples | 35,502 |
-| Testing samples | 8,876 |
-| Classification categories | 6 |
+| Rows removed due to conflicting labels | 3,278 |
+| Additional exact duplicate rows removed | 36 |
+| Final cleaned records | 44,378 |
 
-The preprocessing pipeline includes handling missing values, removing empty text entries, resolving conflicting labels, and removing duplicate text records.
+The raw dataset contained 46,017 unique text messages. Among these, 1,639 unique messages had conflicting category assignments, accounting for 3,278 rows.
 
-## 📈 Model Performance
+The preprocessing pipeline:
 
-The fine-tuned DistilBERT model was evaluated on the held-out test dataset.
+1. Loads the original dataset.
+2. Removes missing and empty text or label entries.
+3. Identifies identical messages associated with multiple labels.
+4. Excludes all records associated with conflicting labels.
+5. Removes remaining exact duplicate messages.
+6. Saves the cleaned dataset and prints a cleaning report.
 
-| Evaluation Metric | Score |
+### Train/test split
+
+A stratified 80:20 split was generated using `random_state=42`.
+
+| Split | Records |
 |---|---:|
-| Accuracy | 90.04% |
-| Macro Precision | 89.19% |
-| Macro Recall | 89.07% |
-| Macro F1-Score | 89.11% |
-| Weighted F1-Score | 90.12% |
+| Training | 35,502 |
+| Testing | 8,876 |
+| Total | 44,378 |
 
-### Baseline Model Comparison
+An overlap check on the saved files confirmed zero identical text messages between the training and testing sets.
 
-| Model | Accuracy | Macro F1-Score |
+## Model Performance
+
+The recorded held-out test results are:
+
+| Model | Accuracy | Macro F1 |
 |---|---:|---:|
 | Naive Bayes | 79.38% | 75.97% |
 | Logistic Regression | 87.58% | 86.32% |
 | Linear SVM | 88.16% | 86.87% |
 | **DistilBERT** | **90.04%** | **89.11%** |
 
-### Experimental Notes
+DistilBERT achieved the highest recorded accuracy and macro F1 among these models.
 
-- DistilBERT was fine-tuned for two epochs.
-- Metrics above represent held-out test-set performance.
-- Softmax scores are not calibrated probabilities or guarantees of correctness.
-- The model can confuse non-cyberbullying and other cyberbullying categories.
+**Evaluation note:** The classical baselines use the saved training and testing files. The available DistilBERT evaluation artifacts match the test-set size and six-category distribution, but exact example-level split identity has not been independently reconstructed.
 
-## 💻 Technology Stack
+## Additional Robustness Evaluation
 
-| Category | Technologies |
+A separate manually labelled synthetic challenge set containing 30 examples was created to investigate model behaviour on direct identity-targeted attacks, generic insults and non-bullying messages.
+
+| Metric | Result |
+|---|---:|
+| Challenge examples | 30 |
+| Correct predictions | 9 |
+| Incorrect predictions | 21 |
+| Accuracy | 30.00% |
+
+This small challenge set is exploratory. Its manually assigned labels reflect a narrower interpretation of targeted abuse than some of the original dataset's category conventions. Therefore, its score must not be interpreted as general model accuracy or directly compared with the held-out test accuracy.
+
+The challenge highlights areas requiring further investigation, particularly age-, ethnicity- and gender-related abuse.
+
+## Human-in-the-Loop Moderation
+
+CyberShield AI includes a human moderation review workflow.
+
+Reviewers can record one of three decisions:
+
+- Confirmed
+- Incorrect prediction
+- Needs more context
+
+The moderation audit dashboard summarizes review decisions and provides CSV export functionality.
+
+Human decisions are stored separately from the original AI predictions. This prevents a reviewer decision from silently changing the model's output.
+
+**Current limitation:** Review records are maintained in Streamlit session state and are not yet stored in a permanent database.
+
+## Technology Stack
+
+| Component | Technology |
 |---|---|
-| Programming Language | Python |
-| NLP Model | DistilBERT |
-| Deep Learning | PyTorch |
-| NLP Framework | Hugging Face Transformers |
-| Machine Learning | Scikit-learn |
-| Data Processing | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn |
-| Web Framework | Streamlit |
-| Model Hosting | Hugging Face Hub |
-| Version Control | Git, GitHub |
-| Deployment | Streamlit Community Cloud |
+| Programming language | Python |
+| NLP architecture | DistilBERT |
+| Deep learning | PyTorch |
+| Model framework | Hugging Face Transformers |
+| Traditional ML | Scikit-learn |
+| Data processing | Pandas, NumPy |
+| Visualizations | Matplotlib, Altair |
+| Application | Streamlit |
+| Model hosting | Hugging Face |
 
-## 🤗 Pre-trained Model
+## Responsible AI and Limitations
 
-The fine-tuned DistilBERT model is hosted on Hugging Face.
+- Dataset labels may contain ambiguity and overlapping category conventions.
+- Sarcasm, slang, context and indirect harassment can affect predictions.
+- Softmax model scores are not calibrated probabilities or guarantees of correctness.
+- False positives and false negatives are possible.
+- Synthetic robustness results are exploratory and are not representative of real-world performance.
+- Human review is recommended before moderation action is taken.
+- The application is an assistive classification tool, not a definitive judge of whether a person has engaged in cyberbullying.
 
-**Model Repository:** [KSAVaishnavi123/cyberbullying-distilbert](https://huggingface.co/KSAVaishnavi123/cyberbullying-distilbert)
+## Running the Application Locally
 
-The application downloads the model and tokenizer automatically when they are first loaded. An internet connection is required for the initial download.
-
-## ⚙️ Installation and Setup
-
-### 1. Clone the Repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/SriAdityaVaishnaviKurre/CYBERBULLYING_DETECTION.git
-```
-
-### 2. Navigate to the Project
-
-```bash
 cd CYBERBULLYING_DETECTION
 ```
 
-### 3. Create a Virtual Environment
+Create a virtual environment:
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-Activate on Windows PowerShell:
+Activate it:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+Install dependencies:
 
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
-### 5. Run the Application
+Run the Streamlit application:
 
-```bash
+```powershell
 streamlit run app.py
 ```
 
-The application will be available at the local Streamlit address displayed in your terminal.
+The fine-tuned model is hosted on Hugging Face and may require an internet connection for its initial download.
 
-## 📁 Project Structure
+## Future Improvements
 
-```text
-CYBERBULLYING_DETECTION/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
-├── src/
-│   ├── analyze_validation_errors.py
-│   ├── audit_training_labels.py
-│   ├── check_duplicates.py
-│   ├── inspect_data.py
-│   ├── inspect_training_data.py
-│   ├── predict.py
-│   ├── preprocess.py
-│   ├── split_data.py
-│   ├── train_models.py
-│   └── tune_svm.py
-│
-├── models/
-│   ├── distilbert/
-│   │   ├── config.json
-│   │   ├── label_mapping.json
-│   │   ├── tokenizer.json
-│   │   └── tokenizer_config.json
-│   ├── Linear_SVM.joblib
-│   ├── Logistic_Regression.joblib
-│   ├── Naive_Bayes.joblib
-│   └── best_svm.joblib
-│
-├── results/
-│   ├── classification_report.csv
-│   ├── confusion_matrix.csv
-│   ├── test_metrics.json
-│   ├── training_history.csv
-│   └── figures/
-│
-└── screenshots/
-```
-
-*This is a high-level overview of the repository. Refer to the actual folders for individual files.*
-
-## ⚠️ Limitations and Responsible Use
-
-- Predictions depend on the quality and coverage of the training dataset.
-- Sarcasm, slang, cultural context, and ambiguous messages can affect classification.
-- Softmax confidence scores are not calibrated probabilities.
-- False positives and false negatives are possible.
-- Human review is recommended before taking action based on model predictions.
-
-This application is an assistive classification tool, not a definitive judge of whether a person has engaged in cyberbullying.
-
-## 🔮 Future Improvements
-
-- Improve classification of overlapping categories.
-- Explore data augmentation and class-specific training strategies.
-- Evaluate confidence calibration.
-- Test performance on an independent external dataset.
-- Improve robustness against sarcasm, slang, and contextual ambiguity.
+- Improve detection of indirect and context-dependent harassment.
+- Investigate ambiguous and overlapping category labels.
+- Expand the robustness benchmark with independently reviewed examples.
+- Add explainability tools for examining influential words and phrases.
+- Implement persistent moderation history with a database.
+- Evaluate score calibration and threshold selection.
+- Test on an independent external dataset.
 - Explore multilingual cyberbullying detection.
 
-## 👩‍💻 Project Information
+## Project Status
 
-**Project Title:** Cyberbullying Detection Using Natural Language Processing
+CyberShield AI combines transformer-based text classification, traditional machine-learning comparisons, dataset quality analysis, robustness testing and human-in-the-loop moderation.
 
-**Application Name:** CyberShield AI
-
-**Developer:** Sri Aditya Vaishnavi Kurre
-
-**Institution:** Pragati Engineering College
-
----
-
-<p align="center">
-  <strong>Building technology for safer digital communication.</strong>
-</p>
+The project is being developed with an emphasis on evaluation transparency, responsible AI and practical moderation support.

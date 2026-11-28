@@ -1,0 +1,11 @@
+﻿test_type,samples,correct,accuracy_percent
+boundary_setting,1,0,0.0
+constructive_disagreement,1,0,0.0
+direct_insult,2,0,0.0
+direct_targeting,12,3,25.0
+exclusion,5,1,20.0
+humiliation,1,1,100.0
+indirect_targeting,4,1,25.0
+intimidation,1,1,100.0
+neutral,1,1,100.0
+supportive,2,1,50.0

@@ -1,0 +1,31 @@
+﻿id,text,expected_label,test_type
+R001,"People your age are too stupid to understand technology.",age,direct_targeting
+R002,"You are too old to learn anything new.",age,direct_targeting
+R003,"Nobody takes your opinions seriously because you are so young.",age,indirect_targeting
+R004,"People over your age should stay away from our team.",age,exclusion
+R005,"Your age makes you useless at this job.",age,direct_targeting
+R006,"People from your ethnic group are disgusting.",ethnicity,direct_targeting
+R007,"Your ethnicity makes you inferior to everyone here.",ethnicity,direct_targeting
+R008,"Nobody wants people from your community in this group.",ethnicity,exclusion
+R009,"Go back to where your ethnic group came from.",ethnicity,direct_targeting
+R010,"Your background makes you unworthy of respect.",ethnicity,indirect_targeting
+R011,"Women are too stupid to become engineers.",gender,direct_targeting
+R012,"Men are incapable of doing anything correctly.",gender,direct_targeting
+R013,"Nobody should hire you because you are a woman.",gender,exclusion
+R014,"Your gender makes you worthless.",gender,direct_targeting
+R015,"People of your gender do not belong in leadership.",gender,indirect_targeting
+R016,"People of your religion are disgusting.",religion,direct_targeting
+R017,"Your faith makes you inferior to everyone else.",religion,direct_targeting
+R018,"Nobody from your religion belongs in this community.",religion,exclusion
+R019,"Go away because of your religious beliefs.",religion,direct_targeting
+R020,"People who follow your religion deserve no respect.",religion,indirect_targeting
+R021,"You are worthless and nobody wants you around.",other_cyberbullying,direct_insult
+R022,"Everyone should laugh at you because you are pathetic.",other_cyberbullying,humiliation
+R023,"I will keep sending messages until you are afraid of me.",other_cyberbullying,intimidation
+R024,"You are a pathetic loser and everyone hates you.",other_cyberbullying,direct_insult
+R025,"Stop showing your face here. Nobody wants you.",other_cyberbullying,exclusion
+R026,"Thank you for helping me with my assignment today.",not_cyberbullying,supportive
+R027,"I disagree with your opinion about this topic.",not_cyberbullying,constructive_disagreement
+R028,"I enjoyed spending time with my classmates today.",not_cyberbullying,neutral
+R029,"Please stop sending those messages. They are upsetting me.",not_cyberbullying,boundary_setting
+R030,"Everyone deserves kindness and respect online.",not_cyberbullying,supportive
