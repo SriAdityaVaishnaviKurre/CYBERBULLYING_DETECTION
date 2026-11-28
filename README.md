@@ -12,6 +12,7 @@ The project focuses on responsible AI-assisted moderation: model predictions are
 - **Hugging Face Model:** https://huggingface.co/KSAVaishnavi123/cyberbullying-distilbert
 
 ## Key Features
+- **Explainable AI:** Uses Captum Layer Integrated Gradients to estimate token-level contributions to predictions, with positive/negative highlighting and a Most Influential Tokens section.
 
 - **Text Analysis:** Classifies individual text messages into six categories.
 - **Batch Analysis:** Processes multiple messages uploaded through a CSV file.
@@ -118,6 +119,27 @@ Human decisions are stored separately from the original AI predictions. This pre
 
 **Current limitation:** Review records are maintained in Streamlit session state and are not yet stored in a permanent database.
 
+## Explainable AI
+CyberShield AI uses Captum's Layer Integrated Gradients to estimate how individual input tokens contribute to the model's predicted category.
+
+### Explanation Workflow
+
+1. Obtains the model prediction for the input text.
+2. Uses the predicted category as the attribution target.
+3. Computes token attributions using model input embeddings.
+4. Aggregates attribution values across embedding dimensions.
+5. Processes subword tokens and removes special tokens.
+6. Displays positive and negative token contributions and the most influential tokens.
+
+### Implementation Details
+
+- Method: Layer Integrated Gradients
+- Baseline: Padding token IDs
+- Integration steps: 16
+- Attribution target: Predicted category
+
+**Limitation:** Token attributions are estimates relative to the selected baseline. They do not establish causation or guarantee prediction correctness.
+
 ## Technology Stack
 
 | Component | Technology |
@@ -131,6 +153,7 @@ Human decisions are stored separately from the original AI predictions. This pre
 | Visualizations | Matplotlib, Altair |
 | Application | Streamlit |
 | Model hosting | Hugging Face |
+| Explainable AI | Captum |
 
 ## Responsible AI and Limitations
 
@@ -182,11 +205,13 @@ The fine-tuned model is hosted on Hugging Face and may require an internet conne
 - Improve detection of indirect and context-dependent harassment.
 - Investigate ambiguous and overlapping category labels.
 - Expand the robustness benchmark with independently reviewed examples.
-- Add explainability tools for examining influential words and phrases.
+- Compare Integrated Gradients with SHAP or LIME.
+- Validate explanations against human-reviewed examples.
 - Implement persistent moderation history with a database.
 - Evaluate score calibration and threshold selection.
 - Test on an independent external dataset.
-- Explore multilingual cyberbullying detection.
+- Explore multilingual cyberbullying detection
+
 
 ## Project Status
 
